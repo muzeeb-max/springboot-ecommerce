@@ -1,0 +1,43 @@
+<!Doctype html>
+<html>
+    <head>
+        <title> Cart </title>
+        <link rel="stylesheet" th:href="@{/css/cartstyle.css}">
+        <script th:src = "@{/js/cartscript.js}" defer></script>
+    </head>
+
+
+    <body>
+        <section class="products">
+            <h2 class="products-title">           🛒 Cart </h2>
+            <h1 class="empty"></h1>
+            <h1 class="empty" th:if="${cartProducts.isEmpty()}">
+            Your Cart is Empty 😔
+            </h1>
+            <div class="product-container">
+
+                <div class="cart-card" th:if="${!cartProducts.isEmpty()}" th:each="product:${cartProducts}"th:data-id="${product.productId}" >
+
+                    <img class="images"
+                        th:src="@{'/images/' + ${product.image}}"
+                        alt="Product Image">
+
+                    <h3 th:text="${product.productName}"></h3>
+
+                    <p>₹<span class="price" th:data-price="${product.price}" th:text="${product.price}"></span></p>
+
+                    <p th:text="${product.rating}"></p>
+
+                    <p>Count: <span class="counter">1</span></p>
+                    <!-- Increase button -->
+                <div class="cntrs">
+                    
+                    <button type="button" class="add-cart-btn" onclick="decreaseCount(this)">- Decrease</button>
+                    <button type="button" class="add-cart-btn"onclick="increaseCount(this)">+ Increase</button>
+                </div>
+                </div>
+            </div>
+        </section>
+    </body>
+
+</html>

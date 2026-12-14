@@ -1,0 +1,42 @@
+<!Doctype html>
+<html>
+  <head>
+    <title> SimpleEcomWebsite </title>
+    <link rel="icon" type="image/jpg" th:href="@{/images/logo.jpg}">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/script.js}" defer></script>
+  </head>
+
+  <body>
+    
+    <header class="body-text"> 
+      <img class="logo" th:src="@{/images/cart.jpg}" alt="Logo">
+      
+      Simple E-Commerce Website
+      <button class="cart-btn" onclick="window.location.href='/cart'"> 🛒 Cart </button>
+    </header>
+    
+    <section class="products">
+      <h2 class="products-title">           Our Products </h2>
+      <div class="product-container">
+      <div class="product-card" th:each="product : ${products}">
+
+          <img class="images"
+              th:src="@{'/images/' + ${product.image}}"
+              alt="Product Image">
+
+          <h3 th:text="${product.productName}"></h3>
+
+          <p class="price" th:text="'₹' + ${product.price}"></p>
+
+          <p th:text="${product.rating}"></p>
+
+          <button class="add-cart-btn" th:onclick="'addToCart(' + ${product.productId} + ')'">Add To Cart</button>
+
+      </div>
+      </div>
+    </section>
+    
+  </body>
+</html>
